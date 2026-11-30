@@ -17,6 +17,12 @@ Crystal Studio is a terminal IDE for [pret](https://github.com/pret)-style disas
   (pokecrystal)    (Polished)
 ```
 
+## AI disclosure
+
+crystal-studio-api was developed with substantial assistance from AI coding agents, with humans leading the ideas, architecture, design decisions, testing, and debugging.
+
+We say this openly because AI assistance fundamentally shaped how the project was built. If you're not comfortable using AI-developed software, crystal-studio-api might not be for you.
+
 ## Installation
 
 ```bash
