@@ -13,6 +13,9 @@ authors = [{name = "ricccec", email = "65662894+ricccec@users.noreply.github.com
 requires-python = ">=3.11"
 dependencies = ["pret-toolkit"]
 
+[project.optional-dependencies]
+checks = ["pyflakes", "mypy"]
+
 [project.urls]
 Source = "https://github.com/ricccec/crystal-studio-api"
 Issues = "https://github.com/ricccec/crystal-studio-api/issues"
@@ -21,7 +24,11 @@ Issues = "https://github.com/ricccec/crystal-studio-api/issues"
 where = ["src"]
 
 [tool.pret-test]
+checks = ["pyflakes", "mypy"]
 
 [tool.pret-test.upstreams.pokecrystal]
 url = "https://github.com/pret/pokecrystal"
 commit = "31880ea20ea44f79ebd459b1e735ae1f15db1671"
+
+[tool.mypy]
+files = ["src"]

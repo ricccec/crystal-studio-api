@@ -91,7 +91,7 @@ There are three adapters today, in two distributions:
 
 ## Tests
 
-Tests use `pret-test`, which comes with [pret-toolkit](https://github.com/ricccec/pret-toolkit).
+Tests use `pret-test`, which comes with [pret-toolkit](https://github.com/ricccec/pret-toolkit) and can be used to run this repository's tests and its static checks:
 
 ```bash
 pret-test               # the whole suite, against the pinned game repos
@@ -100,9 +100,15 @@ pret-test --worktree    # the same, against your own checkouts
 
 The tests are plain scripts, not pytest: each prints `ok`/`FAIL` lines and exits non-zero on failure. Go check [pret-toolkit's README](https://github.com/ricccec/pret-toolkit#testing) for more info.
 
+The static checks need pyflakes and mypy, so before running `pret-test` you need to install them from the root of this repository:
+
+```bash
+pip install -e '.[checks]'
+```
+
 Keep in mind that these tests check the API itself, and every adapter installed alongside it. To check your own adapter from its own tests, see [Checking your adapter](docs/writing-an-adapter.md#checking-your-adapter).
 
-> **One caveat:** some checks need an adapter. This repository ships none, so they find nothing to mount unless [crystal-studio](https://github.com/ricccec/crystal-studio) or another adapter is installed alongside.
+> **One caveat:** some test cases need an adapter. This repository ships none, so they find nothing to mount unless [crystal-studio](https://github.com/ricccec/crystal-studio) or another adapter is installed alongside.
 
 ## Disclaimer
 
