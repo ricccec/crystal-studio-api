@@ -25,6 +25,7 @@ from __future__ import annotations
 import importlib.metadata
 import importlib.util
 from dataclasses import dataclass
+from functools import partial
 from pathlib import Path
 from typing import Callable
 
@@ -118,11 +119,15 @@ def _get_registered_hacks(
     reinstalling over the installed one."""
     reg: dict[str, Callable[[], Callable]] = {}
     for ep in importlib.metadata.entry_points(group=_GROUP):
-        reg[ep.name] = lambda ep=ep: getattr(ep.load(), "claims")
+        reg[ep.name] = partial(_load_claims, ep)
     if hack_path is not None:
         name, load = _load_hack_from_path(Path(hack_path))
         reg[name] = load
     return sorted(reg.items())
+
+
+def _load_claims(entry_point: importlib.metadata.EntryPoint) -> Callable:
+    return getattr(entry_point.load(), "claims")
 
 
 def _load_hack_from_path(path: Path) -> tuple[str, Callable[[], Callable]]:

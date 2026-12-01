@@ -41,7 +41,6 @@ if this file accepts any of them.
 from __future__ import annotations
 
 import glob
-import inspect
 import sys
 import tempfile
 from pathlib import Path
