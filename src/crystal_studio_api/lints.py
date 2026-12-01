@@ -1,9 +1,8 @@
 """A tree's own linter, and the two questions the session asks around it.
 
 The session is never told which rules a tree supports: that is knowledge the
-context owns. Prism's runs a full rule set; a family context that knows only
-text satisfies this just as well, and nothing above the seam can tell them
-apart.
+context owns. One that runs a full rule set and one that knows only text both
+satisfy this, and nothing above the seam can tell them apart.
 """
 
 from __future__ import annotations
@@ -18,9 +17,7 @@ class Lints(Protocol):
     """`Hack.ctx is not None` only. A tree's linter, running its *own* rules and
     answering the two questions the session asks around them — never told which
     rules a tree supports, because that is knowledge the context owns and the
-    session must not. Prism's :class:`~..maplint.context.LintContext` satisfies
-    this; a family context that knows only text satisfies it just as well, and
-    the session cannot tell them apart."""
+    session must not."""
 
     def lint(self) -> list[Diagnostic]:
         """Every finding in the repo, suppressions applied — the whole rule set

@@ -1,11 +1,12 @@
 """One staged change, and the three records a form is built from.
 
-The studio stages *actions*, not edits, and `shared/edits.py` says why: an
-:class:`~..shared.edits.Edit` carries the whole file text plus the text it was
-derived from, so two edits built against the same starting file and applied in
-turn do not merge — the second overwrites the first, and the first silently
-never happened. Add two NPCs before saving and the flag allocator hands both
-the same slot, because when the second one looked, the first was not written.
+The studio stages *actions*, not edits, and `pret_toolkit.shared.edits` says
+why: an :class:`~pret_toolkit.shared.edits.Edit` carries the whole file text
+plus the text it was derived from, so two edits built against the same starting
+file and applied in turn do not merge — the second overwrites the first, and the
+first silently never happened. Add two NPCs before saving and the flag allocator
+hands both the same slot, because when the second one looked, the first was not
+written.
 
 An *intent* can be replayed, and replaying it is what makes a stack of changes
 safe: each action is built against the tree as the previous ones left it. It
@@ -126,9 +127,9 @@ class Action:
         """What other fields should say, now that `changed` has changed.
 
         Picking a trainer class fills in the sprite and the palette that class
-        usually wears — see `pokeprism_devtools/prism/battles/trainerstats.py`, which *counts* rather than
-        guessing, because the sprite for a `SKIER` is `SPRITE_BUENA` and no rule
-        was ever going to produce that.
+        usually wears, *counted* from the tree rather than guessed, because the
+        sprite for a `SKIER` is `SPRITE_BUENA` and no rule was ever going to
+        produce that.
 
         The form applies these only to fields you have not typed in yourself: a
         suggestion is allowed to fill an empty box and never to overwrite an

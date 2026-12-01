@@ -1,13 +1,11 @@
 #!/usr/bin/env python3
-"""One battery, every adapter — the conformance test for the `contract/` package.
+"""One battery, every adapter — the conformance test for `crystal_studio_api`.
 
-Until now the seam was a docstring. Three adapters were written against it and
-all three happen to agree, but nothing said so: `test_vanilla.py` and
-`test_polished.py` each ask their own tree its own questions, and the overlap
-between them is a coincidence that no failure would ever report. The property
-this file buys is the one the prose could not: **adding a method to `Reads` or
-`Writes` breaks every adapter that has not implemented it, in one file, by
-name** — instead of at whichever pane asks the missing question third.
+An adapter's own tests ask its own tree its own questions, and any overlap
+between two adapters' tests is a coincidence that no failure would ever report.
+The property this file buys is the one those cannot: **adding a method to
+`Reads` or `Writes` breaks every adapter that has not implemented it, in one
+file, by name** — instead of at whichever pane asks the missing question third.
 
 What is checked, and what deliberately is not:
 

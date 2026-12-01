@@ -2,27 +2,22 @@
 
 This is the one module allowed to know that hacks exist at all — and it knows
 them only as a registry of names it asks in turn, never by branching on one.
-What a hack must *answer* once mounted is the `contract/` package, which knows
-no names; how a
-hack recognises its own tree is `hacks/<name>/claim.py`, which knows only its
-own. This module owns the space between: discover the registered adapters, ask
-each whether it claims this tree, and turn the answers into one mounted
-:class:`~.hack.Hack` or one :class:`UnknownTree` that says why none did.
+What a hack must *answer* once mounted is the rest of this package, which knows
+no names; how a hack recognises its own tree is its adapter's `claims`, which
+knows only its own. This module owns the space between: discover the registered
+adapters, ask each whether it claims this tree, and turn the answers into one
+mounted :class:`~.hack.Hack` or one :class:`UnknownTree` that says why none did.
 
-Recognition is inverted on purpose. An earlier mount recognised every tree
-itself — a prism-layout check, then a family-anchor probe that knew both
-vanilla's `_MapEvents` tail and polished's `_MapScriptHeader` head. That probe
-was shared knowledge no third-party adapter could join or correct, a third
-category between "a hack" and "hack-agnostic". Now each hack answers for itself:
+Recognition is inverted on purpose. A mount that recognised trees itself would
+hold knowledge of every layout that no third-party adapter could join or
+correct. Each hack answers for itself instead:
 `claims(root)` returns the built adapter, nothing, or a :class:`NearMiss` with a
 reason, and this loop only counts the claims and collects the reasons.
 
 Registration is entry points (`[project.entry-points."crystal_studio.plugins"]`
-in `pyproject.toml`), so the three in-tree hacks register through the identical
-path a `pip install`ed third-party adapter would — the only way to learn whether
-the plugin seam works before someone depends on it. `--hack-path` (`hack_path`
-here) loads one more from a file, for an author iterating on a tree who would
-rather not reinstall between runs.
+in the adapter's `pyproject.toml`), and it is the same path for every adapter,
+whoever ships it. `--hack-path` (`hack_path` here) loads one more from a file,
+for an author iterating on a tree who would rather not reinstall between runs.
 """
 
 from __future__ import annotations

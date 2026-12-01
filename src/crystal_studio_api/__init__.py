@@ -15,9 +15,9 @@ A capability an adapter does not implement degrades to *absence* on the other
 side — no lint panel, no boot key, no edit forms. Never a crash, and never an
 `if <hack name>`.
 
-The only thing this package imports beyond the standard library is `shared/` —
-`coords.Tile` and `swatches` — because a coordinate tile and a colour are Gen-2
-facts that already live there, and that library cannot depend on this one
+The only thing this package imports beyond the standard library is
+`pret_toolkit.shared`, because facts such as a coordinate tile and a colour are
+Gen-2's and already live there, and that library cannot depend on this one
 without turning the arrow round.
 """
 

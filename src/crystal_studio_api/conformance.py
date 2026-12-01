@@ -14,8 +14,8 @@ back is the check that means something, and it belongs to whoever owns the
 records.
 
 It ships here rather than in a test file because the people who need it most are
-outside this tree: an adapter is written against these protocols, and the battery
-that proves one conforms is the same battery every in-tree adapter is held to.
+outside this repo: an adapter is written against these protocols, and every
+adapter is held to the same battery, whoever ships it.
 
     problems = check_protocol(MyReader(root), Reads)
     assert not problems, problems
