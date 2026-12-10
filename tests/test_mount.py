@@ -54,7 +54,7 @@ def need(condition: bool, message: str) -> None:
 
 
 def api_name(name: str) -> Any:
-    need(hasattr(m, name), f"D5: {name} is not built yet")
+    need(hasattr(m, name), f"{name} is not built yet")
     return getattr(m, name)
 
 
@@ -144,7 +144,6 @@ def raised_by(fn: Callable[[], Any]) -> BaseException | None:
 
 # --- find_claims ----------------------------------------------------------
 
-@expected_failure("D5 amendment: find_claims keys claimed by registry name and keeps near-misses")
 def test_find_claims_one_claim_is_keyed_by_registry_name() -> None:
     find_claims: Any = api_name("find_claims")
     with registry({"alpha": "claim", "beta": "miss"}) as fake:
@@ -158,7 +157,6 @@ def test_find_claims_one_claim_is_keyed_by_registry_name() -> None:
              f"missed is {claims.missed}, not beta's own near-miss")
 
 
-@expected_failure("D5 amendment: find_claims with no claim returns every near-miss in registry order")
 def test_find_claims_none_claims_returns_every_near_miss_in_order() -> None:
     find_claims: Any = api_name("find_claims")
     with registry({"gamma": "miss", "alpha": "miss", "beta": "miss"}):
@@ -169,7 +167,6 @@ def test_find_claims_none_claims_returns_every_near_miss_in_order() -> None:
              f"missed names are {names}, not every adapter in registry order")
 
 
-@expected_failure("D5: several claims are all reported, and the adapters after them are still asked")
 def test_find_claims_several_claims_all_reported() -> None:
     find_claims: Any = api_name("find_claims")
     with registry({"alpha": "claim", "beta": "claim", "gamma": "miss"}):
@@ -180,7 +177,6 @@ def test_find_claims_several_claims_all_reported() -> None:
              f"missed is {claims.missed}, not gamma's near-miss")
 
 
-@expected_failure("D5 amendment: a raising claims degrades to a near-miss and the next adapter is asked")
 def test_find_claims_raising_claims_becomes_near_miss_and_asking_goes_on() -> None:
     find_claims: Any = api_name("find_claims")
     with registry({"alpha": "raise", "beta": "claim"}) as fake:
@@ -196,7 +192,6 @@ def test_find_claims_raising_claims_becomes_near_miss_and_asking_goes_on() -> No
              f"reason is {reason!r}, not 'could not answer: ValueError: ...'")
 
 
-@expected_failure("D5 amendment: an adapter that cannot be loaded degrades to a near-miss")
 def test_find_claims_adapter_that_cannot_load_becomes_near_miss() -> None:
     find_claims: Any = api_name("find_claims")
     with registry({"alpha": "loadfail", "beta": "claim"}):
@@ -208,7 +203,6 @@ def test_find_claims_adapter_that_cannot_load_becomes_near_miss() -> None:
              f"missed is {claims.missed}, not a 'could not answer' near-miss for alpha")
 
 
-@expected_failure("D5 amendment: a None answer says nothing at all in find_claims")
 def test_find_claims_none_answer_is_in_neither_list() -> None:
     find_claims: Any = api_name("find_claims")
     with registry({"alpha": "none", "beta": "claim"}):
@@ -218,7 +212,6 @@ def test_find_claims_none_answer_is_in_neither_list() -> None:
         need(claims.missed == [], f"missed is {claims.missed}: None must be silent")
 
 
-@expected_failure("D5 amendment: a --hack-path adapter replaces the installed adapter of the same name")
 def test_find_claims_hack_path_replaces_installed_adapter_of_same_name() -> None:
     find_claims: Any = api_name("find_claims")
     with registry({"alpha": "claim"}) as fake, tempfile.TemporaryDirectory() as d:
@@ -233,7 +226,6 @@ def test_find_claims_hack_path_replaces_installed_adapter_of_same_name() -> None
              f"asked {fake.touched}: the installed alpha must never run")
 
 
-@expected_failure("D5 amendment: a --hack-path adapter of a new name is added beside the installed ones")
 def test_find_claims_hack_path_of_new_name_is_added_beside_installed() -> None:
     find_claims: Any = api_name("find_claims")
     with registry({"alpha": "claim"}), tempfile.TemporaryDirectory() as d:
@@ -246,7 +238,6 @@ def test_find_claims_hack_path_of_new_name_is_added_beside_installed() -> None:
 
 # --- ask_adapter ----------------------------------------------------------
 
-@expected_failure("D5 amendment: ask_adapter loads and asks only the named adapter")
 def test_ask_adapter_claiming_adapter_returns_its_hack_and_asks_only_it() -> None:
     ask_adapter: Any = api_name("ask_adapter")
     with registry({"alpha": "claim", "beta": "claim", "gamma": "miss"}) as fake:
@@ -255,7 +246,6 @@ def test_ask_adapter_claiming_adapter_returns_its_hack_and_asks_only_it() -> Non
         need(fake.touched == ["beta"], f"asked {fake.touched}, not only beta")
 
 
-@expected_failure("D5 amendment: ask_adapter returns the declining adapter's own near-miss")
 def test_ask_adapter_declining_adapter_returns_its_own_near_miss() -> None:
     ask_adapter: Any = api_name("ask_adapter")
     with registry({"alpha": "miss"}):
@@ -264,7 +254,6 @@ def test_ask_adapter_declining_adapter_returns_its_own_near_miss() -> None:
              f"answer is {answer!r}, not the adapter's own near-miss unchanged")
 
 
-@expected_failure("D5 amendment: ask_adapter returns a near-miss, and raises nothing, when claims raises")
 def test_ask_adapter_raising_claims_returns_near_miss() -> None:
     ask_adapter: Any = api_name("ask_adapter")
     with registry({"alpha": "raise"}):
@@ -275,7 +264,6 @@ def test_ask_adapter_raising_claims_returns_near_miss() -> None:
              f"answer is {answer!r}, not a 'could not answer: ValueError' near-miss")
 
 
-@expected_failure("D5 amendment + review settlement 3: ask_adapter turns a None answer into a near-miss")
 def test_ask_adapter_none_answer_returns_near_miss() -> None:
     ask_adapter: Any = api_name("ask_adapter")
     with registry({"alpha": "none"}):
@@ -285,7 +273,6 @@ def test_ask_adapter_none_answer_returns_near_miss() -> None:
              f"answer is {answer!r}, not a near-miss with a reason")
 
 
-@expected_failure("D5 amendment: ask_adapter returns a near-miss for a name that is not installed")
 def test_ask_adapter_unknown_name_returns_near_miss_not_key_error() -> None:
     ask_adapter: Any = api_name("ask_adapter")
     with registry({"alpha": "claim"}):
@@ -295,7 +282,6 @@ def test_ask_adapter_unknown_name_returns_near_miss_not_key_error() -> None:
              f"answer is {answer!r}, not 'no adapter by that name is installed' for zeta")
 
 
-@expected_failure("D5 amendment: ask_adapter honours hack_path")
 def test_ask_adapter_hack_path_override_answers_for_the_name() -> None:
     ask_adapter: Any = api_name("ask_adapter")
     with registry({"alpha": "claim"}) as fake, tempfile.TemporaryDirectory() as d:
@@ -311,7 +297,6 @@ def test_ask_adapter_hack_path_override_answers_for_the_name() -> None:
 
 # --- mount and AmbiguousTree ---------------------------------------------
 
-@expected_failure("D5: one claim mounts it; none raises UnknownTree and not AmbiguousTree")
 def test_mount_one_claim_mounts_and_none_raises_plain_unknown_tree() -> None:
     ambiguous: Any = api_name("AmbiguousTree")
     with registry({"alpha": "claim", "beta": "miss"}) as fake:
@@ -326,7 +311,6 @@ def test_mount_one_claim_mounts_and_none_raises_plain_unknown_tree() -> None:
              f"message {str(error)!r} does not carry every near-miss")
 
 
-@expected_failure("D5: several claims raise AmbiguousTree, an UnknownTree that names the sorted registry names")
 def test_mount_several_claims_raise_ambiguous_tree_naming_adapters() -> None:
     ambiguous: Any = api_name("AmbiguousTree")
     with registry({"gamma": "claim", "alpha": "claim", "beta": "miss"}):
@@ -344,7 +328,6 @@ def test_mount_several_claims_raise_ambiguous_tree_naming_adapters() -> None:
              f"message {message!r} does not say the user must choose")
 
 
-@expected_failure("D5: mount is find_claims plus a decision, for each setup")
 def test_mount_agrees_with_find_claims_for_each_setup() -> None:
     find_claims: Any = api_name("find_claims")
     ambiguous: Any = api_name("AmbiguousTree")
