@@ -118,7 +118,7 @@ hack: Hack = Hack("mygame", reader, writes=writer, ctx=linter, plays=player, mea
 
 `ctx` is the repo's linting context: an object that answers `Lints`, running the hack's own rules. `writes` and `plays` answer `Writes` and `Plays`. `measures=True` promises that `reader` also answers `Measures`.
 
-For complete adapters, read the `claim.py` of the three that exist: [vanilla](https://github.com/ricccec/crystal-studio/blob/main/src/crystal_studio/hacks/vanilla/claim.py), [polished](https://github.com/ricccec/crystal-studio/blob/main/src/crystal_studio/hacks/polished/claim.py) and [prism](https://github.com/ricccec/pokeprism-devtools/blob/main/src/pokeprism_devtools/prism/claim.py).
+For complete adapters, read the `claim.py` of the three that exist: [vanilla](https://github.com/ricccec/crystal-studio/blob/main/src/crystal_studio_hacks/vanilla/claim.py), [polished](https://github.com/ricccec/crystal-studio/blob/main/src/crystal_studio_hacks/polished/claim.py) and [prism](https://github.com/ricccec/pokeprism-devtools/blob/main/src/pokeprism_devtools/prism/claim.py).
 
 ## Checking your adapter
 
